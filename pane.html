@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>CBook BCC</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 16px; background: #fff; color: #222; font: 16px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+    form { max-width: 420px; }
+    p { margin: 0; }
+    .about { margin-bottom: 22px; }
+    .name { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    input[type="email"] { display: block; width: 100%; padding: 10px 12px; border: 1px solid #767676; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+    .tick { display: flex; gap: 10px; align-items: flex-start; margin: 18px 0 22px; }
+    .tick input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #0f5ea8; }
+    button { display: block; width: 100%; min-height: 44px; border: 0; border-radius: 6px; background: #0f5ea8; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { background: #e1e1e1; color: #6b6b6b; cursor: default; }
+    :focus-visible { outline: 2px solid #0f5ea8; outline-offset: 2px; }
+    #status { margin-top: 20px; font-weight: 600; }
+    #message { margin-top: 6px; color: #545454; font-size: 15px; }
+    #message.problem { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <form id="form" novalidate>
+    <p class="about">Puts this address in Bcc when you email someone outside your company.</p>
+    <label class="name" for="address">Logging address</label>
+    <input id="address" type="email" placeholder="name+cbook@gmail.com" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="message" disabled>
+    <label class="tick"><input id="everyone" type="checkbox" disabled><span>Also on emails that only go to my own company</span></label>
+    <button id="save" type="submit" disabled>Save</button>
+    <p id="status" role="status"></p>
+    <p id="message" role="status"></p>
+  </form>
+  <script src="pane.js"></script>
+</body>
+</html>

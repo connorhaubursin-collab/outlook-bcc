@@ -30,13 +30,13 @@ If you change the script later, use Deploy > Manage deployments > Edit > New ver
 
 ## Sending it
 
-Personalized links fill in the buyer's details and tag where the lead came from:
+The form doesn't ask for contact details, because CBook already has them. Send each buyer a personal link that carries who they are and where the lead came from:
 
 ```
-.../buyer-criteria/?first_name=Gavin&email=gavin@example.com&src=yolo-dec-2026
+.../buyer-criteria/?first_name=Gavin&last_name=Smith&email=gavin@example.com&src=yolo-dec-2026
 ```
 
-Supported: `first_name`, `last_name`, `company`, `email`, `phone`, `src`.
+Supported: `first_name`, `last_name`, `company`, `email`, `phone`, `src`. With a valid `email`, the page shows "Prepared for Gavin Smith" and asks nothing about the person. Without one (for example, a forwarded plain link), it shows a small "Who's filling this out?" box with first name and email, both required, so every submission can still be matched to a contact by email.
 
 ## CBook integration (Buyers tab)
 

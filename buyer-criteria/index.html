@@ -46,6 +46,8 @@ a{color:inherit}
 .eyebrow{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a9cbbd}
 h1{font-size:clamp(38px,5.2vw,56px);line-height:1.05}
 .lede{margin:16px 0 0;max-width:32em;font-size:19px;line-height:1.5;color:#dbe9e3}
+.for{margin:14px 0 0;font-size:15px;font-weight:600;color:#fff;letter-spacing:.01em}
+.for::before{content:"";display:inline-block;width:18px;height:1px;background:#a9cbbd;vertical-align:middle;margin-right:10px}
 .meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:#c4dbd1}
 .meta li{display:flex;align-items:center;gap:8px}
 .meta svg{width:16px;height:16px;flex:none;opacity:.85}
@@ -53,7 +55,11 @@ h1{font-size:clamp(38px,5.2vw,56px);line-height:1.05}
 /* form sections */
 main{padding:16px 0 40px}
 .sec{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;padding:44px 0;border-top:1px solid var(--line)}
-.sec:first-child{border-top:0}
+.sec:first-of-type{border-top:0}
+.who-box{margin:40px 0 0;padding:24px;background:var(--fill);border:1px solid var(--line);border-radius:8px;display:grid;gap:16px}
+.who-box[hidden]{display:none}
+.who-title{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:20px}
+.who-box+.sec{border-top:0}
 .sec-head{align-self:start;position:sticky;top:24px}
 .n{display:block;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--green);margin-bottom:8px}
 h2{font-size:26px;line-height:1.2}
@@ -168,9 +174,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
     <p class="eyebrow">Farmland &amp; Agricultural Real Estate</p>
     <h1>Buyer Criteria</h1>
     <p class="lede">Tell me what you're looking for and I'll send you properties that fit.</p>
+    <p class="for" id="preparedFor" hidden></p>
     <ul class="meta">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 3 minutes</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Only your name and email are required</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About 2 minutes</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Skip anything that doesn't apply</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Never shared or sold</li>
     </ul>
   </div>
@@ -179,24 +186,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
 <main>
   <div class="wrap">
     <form id="form" novalidate>
-      <section class="sec" aria-labelledby="h1-about">
-        <div class="sec-head"><span class="n">01</span><h2 id="h1-about">About you</h2><p class="hint">So I know who I'm working for.</p></div>
-        <div class="sec-body">
-          <div class="grid">
-            <label class="f"><span class="req">First name</span><input id="first_name" name="first_name" type="text" autocomplete="given-name" required></label>
-            <label class="f"><span>Last name</span><input id="last_name" name="last_name" type="text" autocomplete="family-name"></label>
-            <label class="f"><span class="req">Email</span><input id="email" name="email" type="email" autocomplete="email" required></label>
-            <label class="f"><span>Phone</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
-            <label class="f"><span>Company or entity</span><input id="company" name="company" type="text" autocomplete="organization"></label>
-            <label class="f"><span>Best way to reach you</span>
-              <select id="contact_pref" name="contact_pref"><option value="">No preference</option><option>Email</option><option>Call</option><option>Text</option></select></label>
-          </div>
-          <div class="q"><p>Which describes you best?</p><div class="chips" data-name="buyer_type" data-type="radio"></div></div>
+      <!-- Contact details come from the buyer's personal link (?first_name=&email=...), since CBook already has them. -->
+      <input type="hidden" id="last_name" name="last_name">
+      <input type="hidden" id="company" name="company">
+      <input type="hidden" id="phone" name="phone">
+      <input type="hidden" id="contact_pref" name="contact_pref">
+
+      <!-- Shown only when the link doesn't carry an email, so every submission can be matched to a contact. -->
+      <div class="who-box" id="whoBox" hidden>
+        <p class="who-title">Who's filling this out?</p>
+        <div class="grid two">
+          <label class="f"><span class="req">First name</span><input id="first_name" name="first_name" type="text" autocomplete="given-name"></label>
+          <label class="f"><span class="req">Email</span><input id="email" name="email" type="email" autocomplete="email"></label>
         </div>
-      </section>
+      </div>
 
       <section class="sec" aria-labelledby="h2-prop">
-        <div class="sec-head"><span class="n">02</span><h2 id="h2-prop">The property</h2><p class="hint">What you want to own. Pick all that apply.</p></div>
+        <div class="sec-head"><span class="n">01</span><h2 id="h2-prop">The property</h2><p class="hint">What you want to own. Pick all that apply.</p></div>
         <div class="sec-body">
           <div class="q"><p>Property types</p><div class="chips" data-name="property_types"></div></div>
           <div class="q"><p>Planted or open?</p><div class="chips" data-name="planting" data-type="radio"></div></div>
@@ -211,7 +217,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
       </section>
 
       <section class="sec" aria-labelledby="h3-where">
-        <div class="sec-head"><span class="n">03</span><h2 id="h3-where">Location</h2><p class="hint">Counties you'd buy in.</p></div>
+        <div class="sec-head"><span class="n">02</span><h2 id="h3-where">Location</h2><p class="hint">Counties you'd buy in.</p></div>
         <div class="sec-body">
           <div class="q"><p>Counties</p><div class="chips" data-name="counties"></div></div>
           <label class="f"><span>Other areas, or anywhere to avoid</span><input id="areas_note" name="areas_note" type="text" placeholder="e.g. east of Hwy 99 only, no Westlands"></label>
@@ -219,7 +225,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
       </section>
 
       <section class="sec" aria-labelledby="h4-water">
-        <div class="sec-head"><span class="n">04</span><h2 id="h4-water">Water</h2><p class="hint">Usually the deal maker or breaker.</p></div>
+        <div class="sec-head"><span class="n">03</span><h2 id="h4-water">Water</h2><p class="hint">Usually the deal maker or breaker.</p></div>
         <div class="sec-body">
           <div class="q"><p>Water sources you need</p><div class="chips" data-name="water_sources"></div></div>
           <div class="q"><p>Groundwater and SGMA risk</p><div class="chips" data-name="sgma" data-type="radio"></div></div>
@@ -229,8 +235,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
       </section>
 
       <section class="sec" aria-labelledby="h5-terms">
-        <div class="sec-head"><span class="n">05</span><h2 id="h5-terms">Deal terms</h2><p class="hint">Timing and how you'd buy.</p></div>
+        <div class="sec-head"><span class="n">04</span><h2 id="h5-terms">Deal terms</h2><p class="hint">Who's buying, timing and how you'd pay.</p></div>
         <div class="sec-body">
+          <div class="q"><p>Which describes you best?</p><div class="chips" data-name="buyer_type" data-type="radio"></div></div>
           <div class="grid two">
             <label class="f"><span>Timeline to buy</span>
               <select id="timeline" name="timeline"><option value="">Choose one</option><option>Ready now</option><option>Within 6 months</option><option>6 to 12 months</option><option>12 months or more</option><option>Just watching the market</option></select></label>
@@ -245,7 +252,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
       </section>
 
       <section class="sec" aria-labelledby="h6-notes">
-        <div class="sec-head"><span class="n">06</span><h2 id="h6-notes">Anything else</h2><p class="hint">The details that make a farm right for you.</p></div>
+        <div class="sec-head"><span class="n">05</span><h2 id="h6-notes">Anything else</h2><p class="hint">The details that make a farm right for you.</p></div>
         <div class="sec-body">
           <label class="f"><span>Must-haves, deal breakers, farms you've liked before</span><textarea id="notes" name="notes" placeholder="e.g. Need a home on the property. No ground with a pending well permit."></textarea></label>
           <label class="tick"><input id="consent" name="consent" type="checkbox" required><span class="req">It's fine to contact me about properties that fit</span></label>
@@ -321,6 +328,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
   const params = new URLSearchParams(location.search);
   ["first_name", "last_name", "company", "email", "phone"].forEach(k => { if (params.get(k)) $(k).value = params.get(k); });
   const source = params.get("src") || "";
+  const emailOk = s => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || "").trim());
+
+  // A personal link already says who the buyer is (CBook has their details), so the
+  // name and email box only shows when the link doesn't carry a usable email.
+  const fromLink = emailOk(params.get("email"));
+  $("whoBox").hidden = fromLink;
+  const who = [params.get("first_name"), params.get("last_name")].map(s => (s || "").trim()).filter(Boolean).join(" ");
+  if (fromLink && who) { $("preparedFor").textContent = "Prepared for " + who; $("preparedFor").hidden = false; }
 
   const fields = () => [...form.querySelectorAll("input,select,textarea")].filter(e => e.id && e.id !== "website");
 
@@ -382,8 +397,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 
       $(id).setAttribute("aria-invalid", "true");
       $(id).closest("label, .q").after(p); out.push(id);
     };
-    if (!val("first_name")) flag("first_name", "Please add your first name.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) flag("email", "Please add a full email address.");
+    if (!$("whoBox").hidden) {
+      if (!val("first_name")) flag("first_name", "Please add your first name.");
+      if (!emailOk(val("email"))) flag("email", "Please add a full email address.");
+    }
     if (!$("consent").checked) flag("consent", "Please check this so I can send you properties.");
     const a = num(val("acres_min")), b = num(val("acres_max"));
     if (a !== null && b !== null && a > b) flag("acres_max", "Max acres is below the min.");

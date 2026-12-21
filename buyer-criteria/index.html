@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Farmland buyer criteria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --field:#173d24;--field2:#1f5130;--sun:#f2c230;--sky:#2f7fb8;
+  --bg:light-dark(#ffffff,#0e1a12);--panel:light-dark(#f3f6f1,#15251a);--ink:light-dark(#14231a,#e9f0ea);
+  --soft:light-dark(#4c5d51,#a9b8ad);--line:light-dark(#c9d3cb,#2d4134);--chip:light-dark(#ffffff,#1b2e21);
+  --err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* hero */
+header{background:var(--field);color:#fff;position:relative;overflow:hidden}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;padding-top:48px;padding-bottom:48px}
+.from{font-weight:600;color:var(--sun);margin:0 0 14px}
+h1{font-size:clamp(40px,6vw,64px);font-weight:800}
+.lede{font-size:19px;max-width:34em;margin:18px 0 0;color:#d9e6dc}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:0;list-style:none}
+.facts li{display:flex;flex-direction:column}
+.facts b{font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1;color:var(--sun)}
+.facts span{font-size:14px;color:#cfe0d3}
+.art{width:100%;height:auto;display:block;border-radius:6px;overflow:hidden}
+
+/* steps band */
+.steps{background:var(--sun);color:#1c1a0c}
+.steps ol{list-style:none;margin:0;padding:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps li{font-weight:600;display:flex;gap:10px;align-items:baseline}
+.steps li b{font-family:"Barlow Condensed",sans-serif;font-size:26px}
+
+/* form */
+main{padding:40px 0 64px}
+form{display:grid;gap:28px}
+fieldset{border:0;margin:0;padding:28px;background:var(--panel);border-radius:10px;display:grid;gap:20px}
+legend{float:left;width:100%;padding:0;margin:0}
+legend+*{clear:both}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+.hint{margin:6px 0 0;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 20px}
+label.f{display:grid;gap:6px;font-weight:600;font-size:15px}
+.req::after{content:" *";color:var(--err)}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chips input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.q{display:grid;gap:10px}
+.q>p{margin:0;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--chip);font-weight:500;cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--field2);border-color:var(--field2);color:#fff}
+.range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.range i{font-style:normal;color:var(--soft)}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+.money input{padding-left:24px}
+.tick{display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.tick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--field2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+.send{background:var(--field);color:#fff;border-radius:10px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.send p{margin:0;color:#d9e6dc}
+button{font:inherit;font-weight:700;font-size:18px;min-height:52px;padding:0 32px;border:0;border-radius:8px;background:var(--sun);color:#1c1a0c;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+#msg{grid-column:1/-1;margin:0;font-weight:600}
+#msg.bad{color:#ffb4ab}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:0}
+
+.done{display:none;background:var(--field);color:#fff;border-radius:10px;padding:48px 28px;text-align:left}
+.done h2{color:var(--sun);font-size:clamp(34px,5vw,52px)}
+.done p{max-width:36em;color:#d9e6dc;font-size:19px}
+body.sent form{display:none}body.sent .done{display:block}
+
+footer{background:var(--field);color:#cfe0d3;font-size:14px}
+footer .wrap{padding-top:22px;padding-bottom:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:760px){
+  header .wrap{grid-template-columns:minmax(0,1fr);padding-top:32px;padding-bottom:32px}
+  .art{height:200px}
+  .steps ol{grid-template-columns:minmax(0,1fr);gap:6px}
+  fieldset{padding:20px}
+  .send{grid-template-columns:minmax(0,1fr)}
+  button{width:100%}
+}
+@media(prefers-reduced-motion:no-preference){.chips span{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <p class="from" id="from">Connor Haubursin · Pearson Realty</p>
+      <h1>Tell me what you're buying</h1>
+      <p class="lede">A few minutes now and I can send you the right farms the day they come up. That includes off-market deals that never get listed.</p>
+      <ul class="facts">
+        <li><b>3 min</b><span>to fill out</span></li>
+        <li><b>6</b><span>short sections</span></li>
+        <li><b>0</b><span>mass mailings</span></li>
+      </ul>
+    </div>
+    <svg class="art" viewBox="0 0 520 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Orchard rows and fields under the sun">
+      <rect width="520" height="360" fill="#2f7fb8"/>
+      <circle cx="410" cy="92" r="46" fill="#f2c230"/>
+      <path d="M0 170 Q130 140 260 165 T520 150 V360 H0Z" fill="#3e7a3f"/>
+      <path d="M0 200 L520 178 V360 H0Z" fill="#2c6233"/>
+      <g fill="#c9a24a"><path d="M0 245 L520 215 V250 L0 290Z"/></g>
+      <path d="M0 290 L520 250 V360 H0Z" fill="#1f5130"/>
+      <g fill="#14361f" id="trees"></g>
+      <g stroke="#f2c230" stroke-width="2" opacity=".55"><path d="M0 268 L520 232"/></g>
+    </svg>
+  </div>
+</header>
+
+<section class="steps" aria-label="How it works">
+  <div class="wrap">
+    <ol>
+      <li><b>1</b>You tell me what fits</li>
+      <li><b>2</b>I match it against new listings and off-market owners</li>
+      <li><b>3</b>You only hear about farms that fit</li>
+    </ol>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <form id="form" novalidate>
+      <fieldset>
+        <legend><h2>About you</h2><p class="hint">So I know who I'm working for.</p></legend>
+        <div class="grid">
+          <label class="f"><span class="req">First name</span><input id="first_name" name="first_name" type="text" autocomplete="given-name" required></label>
+          <label class="f"><span>Last name</span><input id="last_name" name="last_name" type="text" autocomplete="family-name"></label>
+          <label class="f"><span>Company or entity</span><input id="company" name="company" type="text" autocomplete="organization"></label>
+          <label class="f"><span class="req">Email</span><input id="email" name="email" type="email" autocomplete="email" required></label>
+          <label class="f"><span>Phone</span><input id="phone" name="phone" type="tel" autocomplete="tel"></label>
+          <label class="f"><span>Best way to reach you</span>
+            <select id="contact_pref" name="contact_pref"><option value="">No preference</option><option>Email</option><option>Call</option><option>Text</option></select></label>
+        </div>
+        <div class="q"><p>Which describes you best?</p><div class="chips" data-name="buyer_type" data-type="radio"></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>What you want to own</h2><p class="hint">Pick all that apply.</p></legend>
+        <div class="q"><p>Property types</p><div class="chips" data-name="property_types"></div></div>
+        <div class="q"><p>Planted or open?</p><div class="chips" data-name="planting" data-type="radio"></div></div>
+        <div class="grid">
+          <div class="q"><p>Acreage</p><div class="range"><input id="acres_min" name="acres_min" type="number" min="0" inputmode="numeric" placeholder="Min" aria-label="Minimum acres"><i>to</i><input id="acres_max" name="acres_max" type="number" min="0" inputmode="numeric" placeholder="Max" aria-label="Maximum acres"></div></div>
+          <div class="q"><p>Total budget</p><div class="range"><span class="money"><input id="budget_min" name="budget_min" type="text" inputmode="numeric" placeholder="Min" aria-label="Minimum budget"></span><i>to</i><span class="money"><input id="budget_max" name="budget_max" type="text" inputmode="numeric" placeholder="Max" aria-label="Maximum budget"></span></div></div>
+          <label class="f"><span>Most you'd pay per acre</span><span class="money"><input id="max_per_acre" name="max_per_acre" type="text" inputmode="numeric" placeholder="e.g. 25,000"></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>Where</h2><p class="hint">Counties you'd buy in.</p></legend>
+        <div class="q"><div class="chips" data-name="counties"></div></div>
+        <label class="f"><span>Other areas, or anywhere to avoid</span><input id="areas_note" name="areas_note" type="text" placeholder="e.g. east of Hwy 99 only, no Westlands"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>Water</h2><p class="hint">Usually the deal maker or breaker.</p></legend>
+        <div class="q"><p>Water sources you need</p><div class="chips" data-name="water_sources"></div></div>
+        <div class="q"><p>Groundwater and SGMA risk</p><div class="chips" data-name="sgma" data-type="radio"></div></div>
+        <div class="q"><p>Irrigation</p><div class="chips" data-name="irrigation"></div></div>
+        <label class="f"><span>Preferred water districts</span><input id="districts" name="districts" type="text" placeholder="e.g. Fresno ID, Alta ID, Madera ID"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>Deal terms</h2></legend>
+        <div class="grid">
+          <label class="f"><span>Timeline to buy</span>
+            <select id="timeline" name="timeline"><option value="">Choose one</option><option>Ready now</option><option>Within 6 months</option><option>6 to 12 months</option><option>12 months or more</option><option>Just watching the market</option></select></label>
+          <label class="f"><span>How you'd pay</span>
+            <select id="financing" name="financing"><option value="">Choose one</option><option>All cash</option><option>Financed</option><option>Either</option></select></label>
+          <label class="f"><span>Proof of funds or pre-approval</span>
+            <select id="proof_of_funds" name="proof_of_funds"><option value="">Choose one</option><option>Ready to share</option><option>Can get it</option><option>Not yet</option></select></label>
+          <label class="f"><span>1031 identification deadline</span><input id="exchange_deadline" name="exchange_deadline" type="date"></label>
+        </div>
+        <div class="q"><p>Also open to</p><div class="chips" data-name="open_to"></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend><h2>Anything else</h2></legend>
+        <label class="f"><span>Must-haves, deal breakers, farms you've liked before</span><textarea id="notes" name="notes" placeholder="e.g. Need a home on the property. No ground with a pending well permit."></textarea></label>
+        <label class="tick"><input id="consent" name="consent" type="checkbox" required><span class="req">It's fine to contact me about properties that fit</span></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </fieldset>
+
+      <div class="send">
+        <p>Your answers go only to me. They are never shared or sold.</p>
+        <button id="submit" type="submit">Send my criteria</button>
+        <p id="msg" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="done" aria-live="polite">
+      <h2>Got it, thank you</h2>
+      <p id="doneText">I'll reach out when something fits. If your plans change, just reply to any email from me.</p>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><span id="foot">Connor Haubursin · Pearson Realty</span><span>Farmland and agricultural real estate</span></div></footer>
+
+<script>
+{
+  // Paste the Google Apps Script web app URL here (see README.md). Later this becomes CBook's intake address.
+  const ENDPOINT = "";
+  const FORM_VERSION = 1;
+  const DRAFT_KEY = "buyerCriteriaDraft.v1";
+
+  const OPTIONS = {
+    buyer_type: ["Owner-operator / grower", "Private investor", "1031 exchange buyer", "Institution or fund", "Developer", "Other"],
+    property_types: ["Almonds", "Pistachios", "Walnuts", "Citrus", "Wine grapes", "Table grapes", "Raisins", "Stone fruit", "Olives", "Row crops", "Open ground", "Dairy or livestock", "Development or transitional", "Ag with a home"],
+    planting: ["Planted and producing", "Open ground to plant", "Either"],
+    counties: ["Fresno", "Madera", "Tulare", "Kings", "Kern", "Merced", "Stanislaus", "San Joaquin", "Sacramento", "Yolo", "Solano", "Colusa", "Glenn", "Butte", "Sutter", "Tehama", "Anywhere in California"],
+    water_sources: ["District surface water", "Wells", "District and wells both", "Flexible"],
+    sgma: ["Low risk subbasins only", "Some risk is fine at the right price", "Not a concern"],
+    irrigation: ["Drip or micro", "Flood", "Sprinkler", "No preference"],
+    open_to: ["Off-market deals", "Lease-back to the seller", "Farmland with a lease in place", "Value-add or redevelopment", "Buying with partners"]
+  };
+
+  const $ = id => document.getElementById(id);
+  const form = $("form"), msg = $("msg"), btn = $("submit");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // Chip groups from OPTIONS
+  document.querySelectorAll(".chips[data-name]").forEach(box => {
+    const name = box.dataset.name, type = box.dataset.type || "checkbox";
+    box.setAttribute("role", type === "radio" ? "radiogroup" : "group");
+    box.setAttribute("aria-label", box.parentElement.querySelector("p")?.textContent || name);
+    box.innerHTML = OPTIONS[name].map((o, i) =>
+      `<label><input type="${type}" name="${name}" id="${name}_${i}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("");
+  });
+
+  // Orchard rows in the hero picture
+  {
+    const g = $("trees"); let s = "";
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 13; c++) {
+      const x = c * 42 + (r % 2) * 21 - 6, y = 300 + r * 16 - c * 3.2, rad = 7 + r * 2.2;
+      s += `<circle cx="${x}" cy="${y}" r="${rad}"/>`;
+    }
+    g.innerHTML = s;
+  }
+
+  // Money fields keep digits only, shown with commas
+  const money = ["budget_min", "budget_max", "max_per_acre"];
+  const num = v => { const d = String(v || "").replace(/[^\d]/g, ""); return d ? Number(d) : null; };
+  money.forEach(id => $(id).addEventListener("input", e => {
+    const n = num(e.target.value); e.target.value = n === null ? "" : n.toLocaleString("en-US");
+  }));
+
+  // Prefill from the link, e.g. ?first_name=Gavin&email=gavin@example.com&src=yolo-dec
+  const params = new URLSearchParams(location.search);
+  ["first_name", "last_name", "company", "email", "phone"].forEach(k => { if (params.get(k)) $(k).value = params.get(k); });
+  const source = params.get("src") || "";
+
+  const fields = () => [...form.querySelectorAll("input,select,textarea")].filter(e => e.id && e.id !== "website");
+
+  // Draft survives a closed tab, on this device only
+  const saveDraft = () => {
+    try {
+      const d = {};
+      fields().forEach(e => d[e.id] = /checkbox|radio/.test(e.type) ? e.checked : e.value);
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    } catch (e) {}
+  };
+  try {
+    const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (d) fields().forEach(e => {
+      if (!(e.id in d) || params.get(e.id)) return;
+      if (/checkbox|radio/.test(e.type)) e.checked = !!d[e.id]; else e.value = d[e.id];
+    });
+  } catch (e) {}
+  form.addEventListener("input", saveDraft);
+  form.addEventListener("change", saveDraft);
+
+  const picked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value);
+  const one = name => picked(name)[0] || "";
+  const val = id => $(id).value.trim();
+
+  function payload() {
+    return {
+      form: "farmland-buyer-criteria",
+      form_version: FORM_VERSION,
+      submitted_at: new Date().toISOString(),
+      source,
+      contact: {
+        first_name: val("first_name"), last_name: val("last_name"), company: val("company"),
+        email: val("email").toLowerCase(), phone: val("phone"), contact_pref: val("contact_pref"),
+        buyer_type: one("buyer_type")
+      },
+      criteria: {
+        property_types: picked("property_types"), planting: one("planting"),
+        acres_min: num(val("acres_min")), acres_max: num(val("acres_max")),
+        budget_min: num(val("budget_min")), budget_max: num(val("budget_max")),
+        max_per_acre: num(val("max_per_acre")),
+        counties: picked("counties"), areas_note: val("areas_note"),
+        water_sources: picked("water_sources"), sgma: one("sgma"), irrigation: picked("irrigation"),
+        districts: val("districts"),
+        timeline: val("timeline"), financing: val("financing"), proof_of_funds: val("proof_of_funds"),
+        exchange_deadline: val("exchange_deadline"), open_to: picked("open_to"),
+        notes: val("notes")
+      },
+      consent: $("consent").checked
+    };
+  }
+
+  function problems() {
+    const out = [];
+    form.querySelectorAll(".err").forEach(e => e.remove());
+    const flag = (id, text) => { const p = document.createElement("p"); p.className = "err"; p.textContent = text; $(id).closest("label").after(p); out.push(id); };
+    if (!val("first_name")) flag("first_name", "Please add your first name.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) flag("email", "Please add a full email address.");
+    if (!$("consent").checked) flag("consent", "Please check this so I can send you properties.");
+    const a = num(val("acres_min")), b = num(val("acres_max"));
+    if (a !== null && b !== null && a > b) flag("acres_max", "Max acres is below the min.");
+    return out;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const bad = problems();
+    if (bad.length) { $(bad[0]).focus(); msg.className = "bad"; msg.textContent = "A few things need a look above."; return; }
+    if ($("website").value) { document.body.classList.add("sent"); return; }
+    if (!ENDPOINT) { msg.className = "bad"; msg.textContent = "This form isn't connected yet, so nothing was sent."; return; }
+    btn.disabled = true; msg.className = ""; msg.textContent = "Sending...";
+    try {
+      // text/plain keeps this a simple request, which Apps Script accepts from any site
+      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload()) });
+      try { localStorage.removeItem(DRAFT_KEY); } catch (x) {}
+      const name = val("first_name");
+      form.reset();
+      document.body.classList.add("sent");
+      $("doneText").textContent = `Thanks${name ? ", " + name : ""}. I'll reach out when something fits. If your plans change, just reply to any email from me.`;
+      window.scrollTo({ top: 0 });
+    } catch (err) {
+      msg.className = "bad"; msg.textContent = "That didn't go through. Check your connection and try again. Your answers are still here.";
+    } finally { btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
